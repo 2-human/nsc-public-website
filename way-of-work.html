@@ -4,6 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Way of Work · North Star Communications</title>
+  <meta name="description" content="The Way of Work turns one symptom, and the assumptions behind it, into one improvement that holds. Four tracks running continuously and in parallel." />
+  <link rel="canonical" href="https://nsc.agency/way-of-work.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#F4F1EA" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="North Star Communications" />
+  <meta property="og:title" content="The Way of Work" />
+  <meta property="og:description" content="The Way of Work turns one symptom, and the assumptions behind it, into one improvement that holds. Four tracks running continuously and in parallel." />
+  <meta property="og:url" content="https://nsc.agency/way-of-work.html" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://nsc.agency/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="North Star Communications" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Way of Work" />
+  <meta name="twitter:description" content="The Way of Work turns one symptom, and the assumptions behind it, into one improvement that holds. Four tracks running continuously and in parallel." />
+  <meta name="twitter:image" content="https://nsc.agency/og-image.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,400;0,500;0,800;1,200;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
     <style>
@@ -332,8 +354,8 @@
                         font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="600"
                         fill="#0369a1">Assumptions</text>
                 </g>
-                <!-- D3 faded -->
-                <g class="node-group" onclick="selectElement('direction')" opacity="0.65">
+                <!-- D3 -->
+                <g class="node-group" onclick="selectElement('direction')">
                     <circle cx="850" cy="80" r="22" fill="transparent"/>
                     <circle cx="850" cy="80" r="12" fill="#0369a1" stroke="white" stroke-width="2.5"/>
                     <text x="850" y="52" text-anchor="middle"
@@ -366,7 +388,7 @@
                 <g class="node-group" onclick="selectElement('interface')">
                     <circle cx="325" cy="190" r="22" fill="transparent"/>
                     <circle cx="325" cy="190" r="12" fill="#15803d" stroke="white" stroke-width="2.5"/>
-                    <text x="325" y="173" text-anchor="middle"
+                    <text x="337" y="173" text-anchor="start"
                         font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="600"
                         fill="#15803d">Interface</text>
                 </g>
@@ -374,7 +396,7 @@
                 <g class="node-group" onclick="selectElement('interface')">
                     <circle cx="475" cy="190" r="22" fill="transparent"/>
                     <circle cx="475" cy="190" r="12" fill="#15803d" stroke="white" stroke-width="2.5"/>
-                    <text x="475" y="214" text-anchor="middle"
+                    <text x="487" y="214" text-anchor="start"
                         font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="600"
                         fill="#15803d">Interface</text>
                 </g>
@@ -382,15 +404,15 @@
                 <g class="node-group" onclick="selectElement('interface')">
                     <circle cx="625" cy="190" r="22" fill="transparent"/>
                     <circle cx="625" cy="190" r="12" fill="#15803d" stroke="white" stroke-width="2.5"/>
-                    <text x="625" y="173" text-anchor="middle"
+                    <text x="637" y="173" text-anchor="start"
                         font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="600"
                         fill="#15803d">Interface</text>
                 </g>
-                <!-- L2 faded: label below -->
-                <g class="node-group" onclick="selectElement('interface')" opacity="0.65">
+                <!-- L2: label below -->
+                <g class="node-group" onclick="selectElement('interface')">
                     <circle cx="775" cy="190" r="22" fill="transparent"/>
                     <circle cx="775" cy="190" r="12" fill="#15803d" stroke="white" stroke-width="2.5"/>
-                    <text x="775" y="214" text-anchor="middle"
+                    <text x="787" y="214" text-anchor="start"
                         font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="600"
                         fill="#15803d">Interface</text>
                 </g>
@@ -477,6 +499,19 @@
                  Unit vector for slope 110/75:  (0.564, ±0.827)
                  Node offset = 12px in arrow direction
                  Each arrow group has an invisible fat line as a hit area
+
+                 LABEL PLACEMENT: every label sits clear of every line and node,
+                 with roughly 6px of daylight. Which side a label takes is forced
+                 by its neighbours, not by a blanket rule: Build sits right of its
+                 arrow because the left side is taken by the Integrate vertical at
+                 x=550 and by Decode's label; Feedforward sits left of its arrow
+                 because the inside of the V is only ~30px wide where the Feedback
+                 arrow climbs. The Integrate labels drop to y=350, the widest empty
+                 band in the diagram, rather than sitting on the vertical they name.
+                 The white pills behind the labels are now redundant (the stage is
+                 white and nothing crosses a label) and are kept only as insurance.
+                 Moving any label means re-checking it against the lines AND the
+                 other labels.
                  ═════════════════════════════════════════ -->
 
             <!-- ── V1 LEFT ARM ──────────────────────────── -->
@@ -486,8 +521,8 @@
                 <line x1="257" y1="90" x2="318" y2="180" stroke="transparent" stroke-width="18"/>
                 <line x1="257" y1="90" x2="318" y2="180"
                     stroke="rgba(0,0,0,0.4)" stroke-width="1.5" marker-end="url(#arr)"/>
-                <rect x="234" y="128" width="44" height="16" rx="4" fill="white" opacity="0.93"/>
-                <text x="256" y="140" text-anchor="middle"
+                <rect x="300" y="128" width="44" height="16" rx="4" fill="white" opacity="0.93"/>
+                <text x="322" y="140" text-anchor="middle"
                     font-family="Inter, system-ui, sans-serif" font-size="9" fill="var(--mute)">Build</text>
             </g>
 
@@ -496,8 +531,8 @@
                 <line x1="332" y1="200" x2="393" y2="290" stroke="transparent" stroke-width="18"/>
                 <line x1="332" y1="200" x2="393" y2="290"
                     stroke="rgba(0,0,0,0.4)" stroke-width="1.5" marker-end="url(#arr)"/>
-                <rect x="305" y="238" width="72" height="16" rx="4" fill="white" opacity="0.93"/>
-                <text x="341" y="250" text-anchor="middle"
+                <rect x="277" y="238" width="72" height="16" rx="4" fill="white" opacity="0.93"/>
+                <text x="313" y="250" text-anchor="middle"
                     font-family="Inter, system-ui, sans-serif" font-size="9" fill="var(--mute)">Feedforward</text>
             </g>
 
@@ -508,8 +543,8 @@
                 <line x1="407" y1="290" x2="468" y2="200" stroke="transparent" stroke-width="18"/>
                 <line x1="407" y1="290" x2="468" y2="200"
                     stroke="rgba(0,0,0,0.4)" stroke-width="1.5" marker-end="url(#arr)"/>
-                <rect x="444" y="234" width="48" height="16" rx="4" fill="white" opacity="0.93"/>
-                <text x="468" y="246" text-anchor="middle"
+                <rect x="451" y="234" width="48" height="16" rx="4" fill="white" opacity="0.93"/>
+                <text x="475" y="246" text-anchor="middle"
                     font-family="Inter, system-ui, sans-serif" font-size="9" fill="var(--mute)">Feedback</text>
             </g>
 
@@ -518,18 +553,21 @@
                 <line x1="482" y1="180" x2="543" y2="90" stroke="transparent" stroke-width="18"/>
                 <line x1="482" y1="180" x2="543" y2="90"
                     stroke="rgba(0,0,0,0.4)" stroke-width="1.5" marker-end="url(#arr)"/>
-                <rect x="492" y="130" width="50" height="16" rx="4" fill="white" opacity="0.93"/>
-                <text x="517" y="142" text-anchor="middle"
+                <rect x="447" y="130" width="50" height="16" rx="4" fill="white" opacity="0.93"/>
+                <text x="472" y="142" text-anchor="middle"
                     font-family="Inter, system-ui, sans-serif" font-size="9" fill="var(--mute)">Decode</text>
             </g>
 
-            <!-- ── V2 LEFT ARM (pattern established, no labels) ── -->
+            <!-- ── V2 LEFT ARM ─────────────────────── -->
 
             <!-- D2(550,80) → Interface2(625,190) -->
             <g class="arrow-group" onclick="selectElement('develop')">
                 <line x1="557" y1="90" x2="618" y2="180" stroke="transparent" stroke-width="18"/>
                 <line x1="557" y1="90" x2="618" y2="180"
                     stroke="rgba(0,0,0,0.4)" stroke-width="1.5" marker-end="url(#arr)"/>
+                <rect x="600" y="128" width="44" height="16" rx="4" fill="white" opacity="0.93"/>
+                <text x="622" y="140" text-anchor="middle"
+                    font-family="Inter, system-ui, sans-serif" font-size="9" fill="var(--mute)">Build</text>
             </g>
 
             <!-- Interface2(625,190) → Behavior2(700,300) -->
@@ -537,6 +575,9 @@
                 <line x1="632" y1="200" x2="693" y2="290" stroke="transparent" stroke-width="18"/>
                 <line x1="632" y1="200" x2="693" y2="290"
                     stroke="rgba(0,0,0,0.4)" stroke-width="1.5" marker-end="url(#arr)"/>
+                <rect x="579" y="238" width="72" height="16" rx="4" fill="white" opacity="0.93"/>
+                <text x="615" y="250" text-anchor="middle"
+                    font-family="Inter, system-ui, sans-serif" font-size="9" fill="var(--mute)">Feedforward</text>
             </g>
 
             <!-- ── V2 RIGHT ARM ─────────────────────────── -->
@@ -546,8 +587,8 @@
                 <line x1="707" y1="290" x2="768" y2="200" stroke="transparent" stroke-width="18"/>
                 <line x1="707" y1="290" x2="768" y2="200"
                     stroke="rgba(0,0,0,0.4)" stroke-width="1.5" marker-end="url(#arr)"/>
-                <rect x="744" y="234" width="48" height="16" rx="4" fill="white" opacity="0.93"/>
-                <text x="768" y="246" text-anchor="middle"
+                <rect x="751" y="234" width="48" height="16" rx="4" fill="white" opacity="0.93"/>
+                <text x="775" y="246" text-anchor="middle"
                     font-family="Inter, system-ui, sans-serif" font-size="9" fill="var(--mute)">Feedback</text>
             </g>
 
@@ -556,8 +597,8 @@
                 <line x1="782" y1="180" x2="843" y2="90" stroke="transparent" stroke-width="18"/>
                 <line x1="782" y1="180" x2="843" y2="90"
                     stroke="rgba(0,0,0,0.4)" stroke-width="1.5" marker-end="url(#arr)"/>
-                <rect x="792" y="130" width="50" height="16" rx="4" fill="white" opacity="0.93"/>
-                <text x="817" y="142" text-anchor="middle"
+                <rect x="749" y="130" width="50" height="16" rx="4" fill="white" opacity="0.93"/>
+                <text x="774" y="142" text-anchor="middle"
                     font-family="Inter, system-ui, sans-serif" font-size="9" fill="var(--mute)">Decode</text>
             </g>
 
@@ -569,8 +610,8 @@
                 <line x1="550" y1="92" x2="550" y2="398"
                     stroke="#7c3aed" stroke-width="1.5" stroke-opacity="0.55" stroke-dasharray="5,3"
                     marker-end="url(#arr-purple)"/>
-                <rect x="524" y="237" width="52" height="16" rx="4" fill="white" opacity="0.93"/>
-                <text x="550" y="249" text-anchor="middle"
+                <rect x="556" y="342" width="52" height="16" rx="4" fill="white" opacity="0.93"/>
+                <text x="582" y="354" text-anchor="middle"
                     font-family="Inter, system-ui, sans-serif" font-size="9" fill="#7c3aed" font-weight="600">Integrate</text>
             </g>
 
@@ -582,8 +623,8 @@
                 <line x1="850" y1="92" x2="850" y2="398"
                     stroke="#7c3aed" stroke-width="1.5" stroke-opacity="0.55" stroke-dasharray="5,3"
                     marker-end="url(#arr-purple)"/>
-                <rect x="824" y="237" width="52" height="16" rx="4" fill="white" opacity="0.93"/>
-                <text x="850" y="249" text-anchor="middle"
+                <rect x="856" y="342" width="52" height="16" rx="4" fill="white" opacity="0.93"/>
+                <text x="882" y="354" text-anchor="middle"
                     font-family="Inter, system-ui, sans-serif" font-size="9" fill="#7c3aed" font-weight="600">Integrate</text>
             </g>
 
