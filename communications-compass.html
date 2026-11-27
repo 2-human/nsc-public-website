@@ -338,8 +338,9 @@
 
     <section class="intro">
         <div class="intro__eyebrow">The Compass</div>
-        <h1 class="intro__title"><span class="ln"><span class="num">4</span>&nbsp;conversations,</span> <span class="ln"><span class="num">1</span>&nbsp;organization.</span></h1>
-        <p class="intro__body">Every organization is in constant conversation with four groups of people: the market it wants to attract, the customers it already serves, the team that carries its values into the world every day, and the partners and vendors it depends on. The Compass maps all four, 360 degrees around you, and plans what each cycle of work will take: which of our four instruments it draws on, who needs to be in the room, and how long the feedback takes to come back.</p>
+        <h1 class="intro__title"><span class="ln"><span class="num">1</span>&nbsp;value stream,</span> <span class="ln"><span class="num">1</span>&nbsp;vision.</span></h1>
+        <p class="intro__body">Every organization sits in the middle of a chain. Value comes in from its providers on one side (suppliers, partners, banks, even the state) and goes out to its receivers on the other: the customers it serves today and the market it wants to reach. That is the horizontal axis, the value stream. The vertical axis is purpose: the team below works through the organization to realize the vision above, the environment, structures and relationships it wants to create. Put any organization at the center and the same Compass holds. To your customers you are a provider, and your suppliers have providers of their own.</p>
+        <p class="intro__body" style="margin-top:1em">The Compass maps both axes around you and plans what each cycle of work will take: which of our four instruments it draws on, who needs to be in the room, and how long the feedback takes to come back.</p>
     </section>
 
     <div class="compass-stage">
@@ -351,83 +352,103 @@
                 </radialGradient>
             </defs>
 
-            <!-- Top arm: Market / Potential Customers -->
-            <polygon class="arm" data-id="market"
-                points="247,247 300,80 353,247 300,300"
-                fill="#b45309"/>
+            <!-- Value stream: a faint line from West to East -->
+            <line x1="40" y1="300" x2="560" y2="300" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 5"/>
+            <polygon points="560,294 572,300 560,306" fill="#94a3b8"/>
 
-            <!-- Right arm: Existing Customers -->
+            <!-- Top arm: Vision -->
+            <polygon class="arm" data-id="vision"
+                points="247,247 300,80 353,247 300,300"
+                fill="#0e7490"/>
+
+            <!-- Right arm, inner: Customers (receivers you serve) -->
             <polygon class="arm" data-id="customers"
-                points="353,247 520,300 353,353 300,300"
+                points="300,300 353,247 452,278 452,322 353,353"
                 fill="#5b21b6"/>
 
-            <!-- Bottom arm: Employees -->
-            <polygon class="arm" data-id="employees"
+            <!-- Right arm, outer: Market (receivers you want to reach) -->
+            <polygon class="arm" data-id="market"
+                points="452,278 520,300 452,322"
+                fill="#b45309"/>
+
+            <!-- Bottom arm: Team -->
+            <polygon class="arm" data-id="team"
                 points="353,353 300,520 247,353 300,300"
                 fill="#065f46"/>
 
-            <!-- Left arm: Partners & Vendors -->
-            <polygon class="arm" data-id="partners"
+            <!-- Left arm: Providers -->
+            <polygon class="arm" data-id="providers"
                 points="247,353 80,300 247,247 300,300"
                 fill="#1e3a8a"/>
 
             <!-- Center circle -->
             <circle cx="300" cy="300" r="72" fill="url(#cg)"/>
-            <text x="300" y="295" text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
+            <text x="300" y="295" text-anchor="middle" font-family="Inter, system-ui, sans-serif"
                 font-size="11" font-weight="700" fill="white" letter-spacing="0.06em">YOUR</text>
-            <text x="300" y="312" text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
+            <text x="300" y="312" text-anchor="middle" font-family="Inter, system-ui, sans-serif"
                 font-size="11" font-weight="700" fill="white" letter-spacing="0.06em">ORGANIZATION</text>
 
             <!-- Labels: Top -->
-            <text x="300" y="52" text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="15" font-weight="700" fill="#b45309">Market</text>
-            <text x="300" y="68" text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="10" fill="#92400e">Potential Customers</text>
+            <text x="300" y="52" text-anchor="middle" font-family="Inter, system-ui, sans-serif"
+                font-size="15" font-weight="700" fill="#0e7490">Vision</text>
+            <text x="300" y="68" text-anchor="middle" font-family="Inter, system-ui, sans-serif"
+                font-size="10" fill="#155e75">The environment you create</text>
 
-            <!-- Labels: Right -->
-            <text x="535" y="293" text-anchor="start"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="15" font-weight="700" fill="#5b21b6">Existing</text>
-            <text x="535" y="311" text-anchor="start"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="15" font-weight="700" fill="#5b21b6">Customers</text>
+            <!-- Labels: Right (above the arm, so they stay inside the drawing on phones) -->
+            <text x="470" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif"
+                font-size="15" font-weight="700" fill="#5b21b6">Receivers</text>
+            <text x="470" y="260" text-anchor="middle" font-family="Inter, system-ui, sans-serif"
+                font-size="10" fill="#5b21b6">Customers, then the <tspan fill="#b45309">Market</tspan></text>
 
             <!-- Labels: Bottom -->
-            <text x="300" y="548" text-anchor="middle"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="15" font-weight="700" fill="#065f46">Employees</text>
+            <text x="300" y="548" text-anchor="middle" font-family="Inter, system-ui, sans-serif"
+                font-size="15" font-weight="700" fill="#065f46">Team</text>
+            <text x="300" y="564" text-anchor="middle" font-family="Inter, system-ui, sans-serif"
+                font-size="10" fill="#065f46">Employees and contractors</text>
 
-            <!-- Labels: Left -->
-            <text x="-16" y="293" text-anchor="end"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="15" font-weight="700" fill="#1e3a8a">Partners &amp;</text>
-            <text x="-16" y="311" text-anchor="end"
-                font-family="Inter, system-ui, sans-serif"
-                font-size="15" font-weight="700" fill="#1e3a8a">Vendors</text>
+            <!-- Labels: Left (above the arm) -->
+            <text x="140" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif"
+                font-size="15" font-weight="700" fill="#1e3a8a">Providers</text>
+            <text x="140" y="260" text-anchor="middle" font-family="Inter, system-ui, sans-serif"
+                font-size="10" fill="#1e3a8a">Suppliers and partners</text>
         </svg>
     </div>
 
-    <p class="hint">Click any point to explore our approach</p>
+    <p class="hint">Value flows from left to right. Purpose points up. Click any point to explore our approach.</p>
 
     <div class="detail" id="detail"></div>
 
     <section class="outcome">
         <div class="outcome__eyebrow">What it builds</div>
-        <h2 class="outcome__title">Conversations that reinforce one another.</h2>
-        <p class="outcome__body">When the four conversations land well together, they stop competing for attention and start building on each other. Your market hears a voice your existing customers already recognize, your team carries the same story into the room as your leadership does, and the partners you depend on understand what you stand for before they ever sign anything. That's the position the Compass is built to help you reach.</p>
+        <h2 class="outcome__title">One stream, one direction.</h2>
+        <p class="outcome__body">When value moves cleanly from your providers through your organization to your receivers, and your team can see how its daily work builds the environment the vision describes, the conversations stop competing for attention and start building on each other. Your market hears a voice your customers already recognize, your team carries the same story into the room as your leadership does, and your providers understand what you stand for before they ever sign anything. That's the position the Compass is built to help you reach.</p>
     </section>
 
 </main>
 
 <script>
 const STAKEHOLDERS = {
+    vision: {
+        label: 'Vision',
+        subtitle: 'The environment, structures and relationships you want to create',
+        color: '#0e7490',
+        instruments: [
+            { name: 'Brand', text: "Your brand is the vision made visible. It tells everyone on both sides of the value stream what kind of environment you are building, before they have seen any of it." },
+            { name: 'Product', text: "Every product decision moves you toward the environment you want or away from it. We help you test which, so the roadmap and the vision stop pulling in different directions." },
+            { name: 'Communications', text: "A vision only shapes behavior when people can repeat it in their own words. We turn it into language your team, your providers and your receivers can all carry." },
+            { name: 'Revenue', text: "How you earn is part of the environment you create. We look at whether your pricing, terms and partnerships reward the relationships the vision describes." }
+        ],
+        planning: "The longest horizon on the Compass and the easiest to neglect. A cycle here needs the people who own the direction of the organization, usually the founders or leadership, and it ends with a statement the other points can be measured against: what value your receivers get, what relationships you keep with your providers, and what environment your team works in.",
+        values: [
+            { name: 'Human First', text: "A vision is a promise about how people will be treated. We keep it written in terms of the people it is for, not the metrics it should move." },
+            { name: 'Zero Distance', text: "The shorter the distance between the vision and the next decision anyone makes, the more of it you will actually build. We work on closing that gap." },
+            { name: 'Sustainable Growth', text: "An environment grows one relationship at a time. We help you set a direction that your capacity can actually follow." },
+            { name: 'Resilient Outcomes', text: "Plans change, the direction should not have to. We help you hold the vision steady while the route to it adapts." }
+        ]
+    },
     market: {
         label: 'Market',
-        subtitle: 'Potential Customers',
+        subtitle: 'Receivers you want to reach',
         color: '#b45309',
         instruments: [
             { name: 'Brand', text: "Your brand is the first thing the market encounters, and often the only thing it has to judge you on. It has to earn attention and communicate credibility before you have had a single conversation." },
@@ -435,7 +456,7 @@ const STAKEHOLDERS = {
             { name: 'Communications', text: "The market is noisy. We build the presence and the flows that get the right people paying attention, and that carry their earliest signals back to you while they are still cheap to act on." },
             { name: 'Revenue', text: "New revenue starts with new relationships. We make your value proposition clear enough that the right people self-select, so your pipeline fills with people who are genuinely ready to engage." }
         ],
-        planning: "The most resource-hungry direction on the Compass, because you are buying attention rather than borrowing it. Expect the work to lean on Brand and Communications first, and to need someone who can commit to a position rather than hedge it. Cycles run longer here, because the feedback has to travel back from people who owe you nothing.",
+        planning: "The far end of the value stream and the most resource-hungry place on the Compass, because you are buying attention rather than borrowing it. Expect the work to lean on Brand and Communications first, and to need someone who can commit to a position rather than hedge it. Cycles run longer here, because the feedback has to travel back from people who owe you nothing.",
         values: [
             { name: 'Human First', text: "Potential customers respond to people, not polished messaging. The more human your outreach, the more likely it cuts through." },
             { name: 'Zero Distance', text: "Every piece of friction between a potential customer and a clear understanding of your value is a lost opportunity. We work to remove it." },
@@ -444,8 +465,8 @@ const STAKEHOLDERS = {
         ]
     },
     customers: {
-        label: 'Existing Customers',
-        subtitle: 'Your Current Audience',
+        label: 'Customers',
+        subtitle: 'Receivers you already serve',
         color: '#5b21b6',
         instruments: [
             { name: 'Brand', text: "Existing customers need the choice to stay to keep feeling like the right one. We keep your brand current and relevant so that staying is a decision they make rather than an inertia they drift in." },
@@ -453,7 +474,7 @@ const STAKEHOLDERS = {
             { name: 'Communications', text: "Retention, re-engagement, and expansion take the same craft as acquisition. We keep the flows open so your customers hear from you between the invoices." },
             { name: 'Revenue', text: "Sustainable revenue is built on retention and expansion, not on acquisition alone. The customers you already have are the foundation of your revenue stream, and we treat them accordingly." }
         ],
-        planning: "Usually the least expensive direction to run a cycle in, because the audience is reachable and already paying attention. It needs your customer-facing people in the room, in support, success, or account management, because they are holding the knowledge and the assumptions worth testing. The constraint here is rarely budget. It is whether you are willing to act on what comes back.",
+        planning: "Usually the least expensive place on the Compass to run a cycle, because the audience is reachable and already paying attention. It needs your customer-facing people in the room, in support, success, or account management, because they are holding the knowledge and the assumptions worth testing. The constraint here is rarely budget. It is whether you are willing to act on what comes back.",
         values: [
             { name: 'Human First', text: "Long-term customer relationships are personal relationships. We make sure your communications feel like they come from people who actually know and care about the customer." },
             { name: 'Zero Distance', text: "The less friction in your ongoing customer communications, the stronger the relationship and the higher the lifetime value." },
@@ -461,35 +482,35 @@ const STAKEHOLDERS = {
             { name: 'Resilient Outcomes', text: "When things go wrong, clear and honest communication is what preserves the relationship. We help you build the trust that makes recovery possible." }
         ]
     },
-    employees: {
-        label: 'Employees',
-        subtitle: 'Your Internal Community',
+    team: {
+        label: 'Team',
+        subtitle: 'Employees and contractors: the people who do the work',
         color: '#065f46',
         instruments: [
             { name: 'Brand', text: "Your people are the most important audience for your brand. If your team doesn't believe in it or understand it, nobody else will. We make sure it resonates from the inside out." },
             { name: 'Product', text: "The people who build and deliver your product hold assumptions about its value that nobody has ever tested. Surfacing those is often the shortest route to a real improvement." },
             { name: 'Communications', text: "Internal flows decide whether leadership intent survives the trip to the team. We close that gap, so the whole organization can move together rather than in pieces." },
-            { name: 'Revenue', text: "When people understand how their work connects to how the organization earns, they make better decisions without having to be told which ones to make." }
+            { name: 'Revenue', text: "When people understand how their work connects to how the organization earns, they make better decisions without having to be told which ones to make. That holds for the contractors who work under your name as much as for your employees." }
         ],
         planning: "Cheap in money, expensive in trust. Leadership has to be genuinely in the room, because a cycle here that produces no visible change costs you more than never having run it. Plan the follow-through before you plan the listening.",
         values: [
-            { name: 'Human First', text: "Your employees aren't an audience to be managed. They're the people who carry your values into the world every day. We treat every piece of internal communications accordingly." },
+            { name: 'Human First', text: "Your team isn't an audience to be managed. They're the people who carry your values into the world every day. We treat every piece of internal communications accordingly." },
             { name: 'Zero Distance', text: "The less distance between leadership intent and team understanding, the more effectively your organization can execute together." },
             { name: 'Sustainable Growth', text: "Churn and disengagement are communication failures as much as management ones. We help you build the internal communications infrastructure that supports long-term retention." },
             { name: 'Resilient Outcomes', text: "Teams that receive honest, clear communication are better equipped to adapt when circumstances change and to trust leadership when things get hard." }
         ]
     },
-    partners: {
-        label: 'Partners & Vendors',
-        subtitle: 'Your Value Providers',
+    providers: {
+        label: 'Providers',
+        subtitle: 'Suppliers, partners, banks and the state: where your value comes from',
         color: '#1e3a8a',
         instruments: [
             { name: 'Brand', text: "Partners decide who to work with based on how credible and professional you appear, usually before the first conversation. Your brand does that work in advance, whether you have shaped it or not." },
             { name: 'Product', text: "What your partners build, supply, or integrate with becomes part of what your customer finally experiences. The seams between you are where value leaks out." },
             { name: 'Communications', text: "The gap between what you offer and what a partner understands you to offer is where most collaborations quietly fail. We close it, so every arrangement starts from genuine alignment." },
-            { name: 'Revenue', text: "Partnerships are a revenue channel. We help you structure and communicate your value proposition so that partner relationships convert into sustainable, mutually beneficial arrangements." }
+            { name: 'Revenue', text: "Every provider is a cost line, and some are also a channel. We help you structure and communicate your side of each arrangement so that it stays sustainable and mutually beneficial." }
         ],
-        planning: "The smallest audience on the Compass and the longest feedback loop, because partner relationships move at the speed of contracts. Involve whoever owns the commercial relationship from the start, and plan in quarters rather than weeks.",
+        planning: "The smallest audience on the Compass and the longest feedback loop, because provider relationships move at the speed of contracts. Involve whoever owns the commercial relationship from the start, and plan in quarters rather than weeks.",
         values: [
             { name: 'Human First', text: "Partner relationships are built on trust between people, not between brands. We keep that at the center of every communications strategy we build." },
             { name: 'Zero Distance', text: "We work to close the gap between what you offer and what your partners understand you to offer, so every collaboration starts from a place of genuine alignment." },
