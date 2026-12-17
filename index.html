@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>North Star Communications · find your way to value</title>
-  <meta name="description" content="A one person company helping organizations improve their products, communications, revenue and processes, with a network of trusted implementation partners." />
+  <meta name="description" content="Helping organizations develop and improve their products, communications, revenue and processes, built with a network of trusted implementation partners." />
   <link rel="canonical" href="https://nsc.agency/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="North Star Communications" />
   <meta property="og:title" content="North Star Communications" />
-  <meta property="og:description" content="A one person company helping organizations improve their products, communications, revenue and processes, with a network of trusted implementation partners." />
+  <meta property="og:description" content="Helping organizations develop and improve their products, communications, revenue and processes, built with a network of trusted implementation partners." />
   <meta property="og:url" content="https://nsc.agency/" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:image" content="https://nsc.agency/og-image.png" />
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="North Star Communications" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="North Star Communications" />
-  <meta name="twitter:description" content="A one person company helping organizations improve their products, communications, revenue and processes, with a network of trusted implementation partners." />
+  <meta name="twitter:description" content="Helping organizations develop and improve their products, communications, revenue and processes, built with a network of trusted implementation partners." />
   <meta name="twitter:image" content="https://nsc.agency/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -98,17 +98,30 @@
       margin-bottom: 20px;
     }
 
+
     /* ---------- Sections ---------- */
     section { padding: 72px 0; border-top: 1px solid var(--rule); }
 
+    /* Number plus a short rule. Small, but it stops the numbered sections from
+       reading like the default template they currently resemble. */
     .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.18em;
-      color: rgba(0,0,0,0.4);
-      font-weight: 500;
-      margin-bottom: 12px;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 14px;
       font-variant-numeric: tabular-nums;
+    }
+    .section-label::after {
+      content: '';
+      flex: 0 0 32px;
+      height: 1px;
+      background: var(--ink);
+      opacity: 0.3;
     }
 
     h2 {
@@ -156,33 +169,72 @@
       background: rgba(0,0,0,0.35);
     }
 
-    /* ---------- Capabilities ---------- */
+    /* ---------- Capabilities ----------
+       A real disclosure, not a list that moves on hover. Every item opens a
+       short plain-language explanation, because the names alone ("AI-augmentation",
+       "360 Communications development") do not tell a reader what they would get. */
     .capabilities { display: flex; flex-direction: column; margin-top: 8px; }
-    .capability {
+    .capability { border-bottom: 1px solid var(--rule); }
+    .capability:last-child { border-bottom: none; }
+    .capability-trigger {
+      width: 100%;
       display: grid;
-      grid-template-columns: 60px 1fr;
+      grid-template-columns: 14px 1fr 24px;
       gap: clamp(16px, 3vw, 40px);
       align-items: baseline;
       padding: clamp(18px, 2.4vw, 28px) 0;
-      border-bottom: 1px solid var(--rule);
-      transition: padding 0.5s cubic-bezier(0.19,1,0.22,1);
+      background: none; border: 0; text-align: left;
+      font: inherit; color: inherit; cursor: pointer;
     }
-    .capability:hover { padding-left: 16px; }
-    .capability:last-child { border-bottom: none; }
+    .capability-trigger:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    /* A bullet, drawn rather than typed, so it stays crisp and keeps its
+       size independent of the name beside it. */
     .capability-num {
-      font-size: 12px; font-weight: 800; letter-spacing: 0.16em;
-      color: var(--mute); font-variant-numeric: tabular-nums;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--ink);
+      align-self: center; justify-self: start;
     }
     .capability-name {
       font-family: 'DM Serif Display', Georgia, serif;
       font-size: clamp(22px, 2.4vw, 38px);
       font-weight: 400; letter-spacing: -0.01em; line-height: 1.05;
       color: var(--ink);
-      transition: transform 0.5s cubic-bezier(0.19,1,0.22,1);
     }
-    .capability:hover .capability-name { transform: translateX(6px); }
+    .capability-sign {
+      position: relative; width: 16px; height: 16px;
+      align-self: center; justify-self: end;
+    }
+    .capability-sign::before,
+    .capability-sign::after {
+      content: ''; position: absolute; background: var(--ink);
+      top: 50%; left: 0; width: 100%; height: 1.5px; margin-top: -0.75px;
+      transition: transform 0.3s ease;
+    }
+    .capability-sign::after { transform: rotate(90deg); }
+    .capability-trigger[aria-expanded="true"] .capability-sign::after { transform: rotate(0deg); }
+    .capability-trigger:hover .capability-name { color: #000; }
+
+    /* The panel is shown and hidden with the hidden attribute, so the open state is
+       binary and the content leaves the accessibility tree when closed. An earlier
+       version animated grid-template-rows from 0fr to 1fr; it looked smoother but
+       settled on intermediate heights when toggled quickly, so height is no longer
+       animated. Only the text fades, which cannot affect layout. */
+    .capability-panel[hidden] { display: none; }
+    .capability-text {
+      max-width: 60ch;
+      padding: 0 0 clamp(20px, 2.4vw, 30px) calc(14px + clamp(16px, 3vw, 40px));
+      font-size: 16px; line-height: 1.6; color: var(--mute);
+      opacity: 0; transform: translateY(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .capability[data-open="true"] .capability-text { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .capability-text { transition: none; }
+      .capability-sign::before, .capability-sign::after { transition: none; }
+    }
     @media (max-width: 720px) {
-      .capability { grid-template-columns: 40px 1fr; gap: 14px; }
+      .capability-trigger { grid-template-columns: 14px 1fr 20px; gap: 14px; }
+      .capability-text { padding-left: calc(14px + 14px); }
     }
 
     /* ---------- Experience ---------- */
@@ -425,17 +477,17 @@
     .site-nav-brand .slash { font-weight: 300; color: var(--mute); }
     .site-nav-brand .tagline {
       font-family: 'DM Serif Display', Georgia, serif;
-      font-style: italic; font-weight: 400; font-size: 17px;
+      font-style: normal; font-weight: 400; font-size: 17px;
     }
-    .site-nav-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .site-nav-links { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
     .site-nav-link {
-      font-size: 12px; color: var(--mute); text-decoration: none;
-      padding-bottom: 4px; border-bottom: 1px solid transparent;
-      text-transform: uppercase; letter-spacing: 0.14em; font-weight: 500;
+      font-size: 13px; color: rgba(0,0,0,0.78); text-decoration: none;
+      padding-bottom: 5px; border-bottom: 2px solid transparent;
+      text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600;
     }
     .site-nav-link:hover { color: var(--ink); }
     .site-nav-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-    .site-nav-link[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+    .site-nav-link[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 700; }
     .site-nav-region {
       font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
       color: var(--mute); font-weight: 500;
@@ -463,7 +515,7 @@
           "height": 512
         },
         "image": "https://nsc.agency/og-image.png",
-        "description": "A one person company helping organizations improve their products, communications, revenue and processes, with a network of trusted implementation partners.",
+        "description": "Helping organizations develop and improve their products, communications, revenue and processes, built with a network of trusted implementation partners.",
         "slogan": "Find your way to value",
         "founder": {
           "@type": "Person",
@@ -526,7 +578,7 @@
       <div class="logo-mark"><svg><use href="#star"/></svg></div>
       <h1>find your way to value</h1>
       <div class="hero-opening">
-        <p class="hero-lead">North Star Communications is currently a one-person company that will help you develop and improve your products, communications, revenue, and processes with a network of high quality, trusted, and proven implementation partners.</p>
+        <p class="hero-lead">North Star Communications helps you develop and improve your products, communications, revenue, and processes. I lead the work myself, and the building is done with a network of trusted and proven implementation partners.</p>
       </div>
     </header>
 
@@ -537,10 +589,10 @@
       <div class="capabilities" id="capabilities-list"></div>
     </section>
 
-    <!-- 02 My experience -->
+    <!-- 02 Experience -->
     <section id="experience">
       <div class="section-label">02</div>
-      <h2>My experience</h2>
+      <h2>Experience</h2>
       <div class="experience-grid" id="experience-grid"></div>
       <a class="cta-inline" href="#connect">For more details, let&rsquo;s connect &rarr;</a>
     </section>
@@ -551,9 +603,7 @@
       <h2>My approach</h2>
 
       <div class="prose">
-        <p>Healthier revenue streams, higher customer and employee satisfaction, and sustainable growth are all results and benefits of continuous change in behaviour of an organization and its people. Change in behaviour requires change in knowledge, and change in knowledge requires the experience of taking action, and witnessing, observing and thinking about the outcome.</p>
-        <p>This experience, processed into knowledge, enables us to make judgements and decisions that will surface as behaviours, which will, in turn, direct the organization's path towards value.</p>
-        <p>Now, what you will most often approach me with, or what I will most often identify in your organizational activity is a symptom: a concrete problem or dysfunction that is hurting you and your efforts to create value for yourselves and your market.</p>
+        <p>What you will most often approach me with, or what I will most often identify in your organizational activity is a symptom: a concrete problem or dysfunction that is hurting you and your efforts to create value for yourselves and your market.</p>
         <p>You might want me to deal with surface-level, market-facing symptoms that are hurting your revenue, profit margins and bottom line, such as:</p>
       </div>
 
@@ -566,7 +616,7 @@
 
       <div class="prose">
         <p>Or you might approach me with deeper-lying symptoms that are affecting internal and external communication flows, employee motivation, or strategic and operational decision making.</p>
-        <p>What I know from experience is that these layers of symptoms are intertwined and interdependent. Whichever symptom we address first will lead to deeper underlying causes, which are in turn symptoms of even deeper causes. Like a ball of string, unraveling in the Minotaur's labyrinth, we will plot our way through the corridors until we hit the light of day.</p>
+        <p>What I know from experience is that these layers of symptoms are intertwined and interdependent. Whichever symptom we address first will lead to deeper underlying causes, which are in turn symptoms of even deeper causes. So we take one symptom at a time, follow it down to the cause, and fix that rather than the surface.</p>
       </div>
     </section>
 
@@ -659,6 +709,8 @@
     const TESTIMONIALS = [
       { name: 'James Coplien', title: 'Lean/Agile Process and Architecture Coach', org: 'Gertrud & Cope', rel: 'Mentor', photo: 'coplien', year: '2025', linkedin: 'https://www.linkedin.com/in/coplien/',
         quote: "Miloš is one of my most humble and brilliant friends and colleagues. His humility tends to hide his prowess and the power of the insights that he has occasionally blessed me with. Miloš is exactly the kind of guy I wish I was working with, that I had as a colleague on my team, or that lived down the street for the occasional intellectual discussion over beers. Also sensitive to the human side of things, his knowledge is at the leading edge of software engineering, An absolute joy to have as a colleague." },
+      { name: 'Laura Martin', title: 'Co-Founder', org: 'Glinda Group', rel: 'Client', photo: 'martin', linkedin: 'https://www.linkedin.com/in/lauraemartin1/', year: '2026',
+        quote: "Milos is one of those people you're simply glad to have on your team. He was front row center to the ups, downs, and pivots that mark the first years of any start-up, and he approached each new challenge with his signature blend of positivity and skepticism, which I came to deeply value. Milos is someone who cares about doing meaningful work and being a positive presence for the people he works with. I'm grateful we had the chance to work together - the people around Milos are lucky to have him!" },
       { name: 'Ivan Marković', title: 'Co-Founder', org: 'Everchanging Me', rel: 'Worked on the same team', photo: 'markovic', linkedin: 'https://www.linkedin.com/in/ivan-markovi%C4%87-9a1b04139/', year: '2019',
         quote: "Miloš and I have been working together on a stablecoin project (Anchor) for a year or so, and I have nothing but praise for him, both as a consummate professional and a great human being. In the beginning, we had mostly collaborated on whitepaper development, but the scope of our work has gradually evolved into some very concrete aspects of product development. While it's easy to gush about his exceptional copy writing skills and language command - Miloš edits to perfection even terribly uninspired and messy documents, invariably executing final messaging with bullseye precision - it's his mind (and the multicore processor behind it ;-)) that does multitasking wonders every single day. Being a CMO, he is primarily focused on strategic aspects of blockchain and crypto marketing, but it's his capability to step outside of his daily body of work (which is anything but routine), pick up new pieces of information on the fly, and provide instant feedback and insightful creative ideas that never ceases to amaze me. With his brilliant mind Miloš could be anything, but, fortunately enough, he is my colleague that I am truly privileged to work with." },
       { name: 'Fred Jin', title: 'Founder & CEO', org: 'CEF.ai', rel: 'Client', photo: 'jin', linkedin: 'https://www.linkedin.com/in/fredjin/', year: '2021',
@@ -686,13 +738,22 @@
     ];
 
     const CAPABILITIES = [
-      'Brand development & positioning',
-      'Product prototyping, development, validation & launch',
-      '360 Communications development',
-      'Multi-channel customer acquisition',
-      'Business development & growth',
-      'Community building',
-      'AI-augmentation'
+      { name: 'Brand development & positioning',
+        text: 'What you stand for, who it is for, and how that reads to someone who has not met you yet. The positioning itself, the messaging that carries it, and the visual direction that makes it recognizable.' },
+      { name: 'Product prototyping, development, validation & launch',
+        text: 'Turning an idea into something people can actually use. I build a version small enough to test, put it in front of the people it is meant for, and let their response decide what gets built next and what gets dropped.' },
+      { name: '360 Communications development',
+        text: 'Your organization is in four conversations at once: the market you want to reach, the customers you already have, your employees, and your partners and vendors. This maps where a problem shows up across all four, then plans what gets said, to whom, and through which channel.' },
+      { name: 'Multi-channel customer acquisition',
+        text: 'Finding the people who would genuinely buy from you, and building the routes that bring them in. Search, paid media, email, social, events and partnerships, chosen by which ones your buyers actually use rather than which ones are fashionable.' },
+      { name: 'Marketing systems & budget optimization',
+        text: 'The system underneath the spending. Tracking, attribution and reporting set up so you can see what each channel really returns, and then budget moved according to what the numbers show rather than what was spent last quarter.' },
+      { name: 'Business development & growth',
+        text: 'Opening new revenue rather than tuning what already exists. New segments, new markets, new offers, and the partnerships and sales workflows that make them repeat.' },
+      { name: 'Community building',
+        text: 'The group of people who stay close to you by choice: users, customers, practitioners or advocates. What brings them together, what keeps them coming back, and who runs it day to day.' },
+      { name: 'AI-augmentation',
+        text: 'Putting AI into work your team already does, so the repetitive parts get faster and the judgment stays with people. Choosing the tools, rewriting the processes around them, and training the team to use them well.' }
     ];
 
     const EXPERIENCE = [
@@ -734,11 +795,37 @@
     // ---------- Render ----------
 
     const capsEl = document.getElementById('capabilities-list');
-    CAPABILITIES.forEach((name, i) => {
+    CAPABILITIES.forEach((cap, i) => {
       const el = document.createElement('div');
       el.className = 'capability';
-      el.innerHTML = `<span class="capability-num">${String(i + 1).padStart(2, '0')}</span>
-        <span class="capability-name">${name}</span>`;
+      el.dataset.open = 'false';
+      el.innerHTML = `
+        <button type="button" class="capability-trigger"
+                aria-expanded="false" aria-controls="cap-panel-${i}" id="cap-trigger-${i}">
+          <span class="capability-num" aria-hidden="true"></span>
+          <span class="capability-name">${cap.name}</span>
+          <span class="capability-sign" aria-hidden="true"></span>
+        </button>
+        <div class="capability-panel" id="cap-panel-${i}" role="region" aria-labelledby="cap-trigger-${i}" hidden>
+          <p class="capability-text">${cap.text}</p>
+        </div>`;
+      const trigger = el.querySelector('.capability-trigger');
+      const panel = el.querySelector('.capability-panel');
+      trigger.addEventListener('click', () => {
+        const open = el.dataset.open === 'true';
+        trigger.setAttribute('aria-expanded', String(!open));
+        if (open) {
+          el.dataset.open = 'false';
+          panel.hidden = true;
+        } else {
+          panel.hidden = false;
+          // Force a style flush so the fade has a starting point. This was a
+          // requestAnimationFrame callback, which never runs while the page is
+          // hidden, leaving the item open but marked closed.
+          void panel.offsetHeight;
+          el.dataset.open = 'true';
+        }
+      });
       capsEl.appendChild(el);
     });
 

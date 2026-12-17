@@ -68,12 +68,11 @@
         .intro__title {
             font-size: clamp(40px, 8vw, 132px);
             letter-spacing: -0.02em;
-            max-width: 17ch;
+            max-width: 22ch;
         }
-        /* keep each numeral welded to its noun so the title breaks 2 up, not 4 */
+        /* hold each half of the title on its own line so it breaks 2 up, not 4 */
         .intro__title .ln { white-space: nowrap; }
-        .intro__title .num { color: #1e3a8a; }
-        /* release the weld before it can overflow a narrow screen */
+        /* release the hold before it can overflow a narrow screen */
         @media (max-width: 430px) {
             .intro__title .ln { white-space: normal; }
         }
@@ -280,17 +279,17 @@
     .site-nav-brand .slash { font-weight: 300; color: var(--mute); }
     .site-nav-brand .tagline {
       font-family: 'DM Serif Display', Georgia, serif;
-      font-style: italic; font-weight: 400; font-size: 17px;
+      font-style: normal; font-weight: 400; font-size: 17px;
     }
-    .site-nav-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .site-nav-links { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
     .site-nav-link {
-      font-size: 12px; color: var(--mute); text-decoration: none;
-      padding-bottom: 4px; border-bottom: 1px solid transparent;
-      text-transform: uppercase; letter-spacing: 0.14em; font-weight: 500;
+      font-size: 13px; color: rgba(0,0,0,0.78); text-decoration: none;
+      padding-bottom: 5px; border-bottom: 2px solid transparent;
+      text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600;
     }
     .site-nav-link:hover { color: var(--ink); }
     .site-nav-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-    .site-nav-link[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+    .site-nav-link[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 700; }
     .site-nav-region {
       font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
       color: var(--mute); font-weight: 500;
@@ -338,7 +337,7 @@
 
     <section class="intro">
         <div class="intro__eyebrow">The Compass</div>
-        <h1 class="intro__title"><span class="ln"><span class="num">1</span>&nbsp;value stream,</span> <span class="ln"><span class="num">1</span>&nbsp;vision.</span></h1>
+        <h1 class="intro__title"><span class="ln">Build value streams</span> <span class="ln">pulled by your vision</span></h1>
         <p class="intro__body">Every organization sits in the middle of a chain. Value comes in from its providers on one side (suppliers, partners, banks, even the state) and goes out to its receivers on the other: the customers it serves today and the market it wants to reach. That is the horizontal axis, the value stream. The vertical axis is purpose: the team below works through the organization to realize the vision above: the world it is striving to create and live in. Put any organization at the center and the same Compass holds. To your customers you are a provider, and your suppliers have providers of their own.</p>
         <p class="intro__body" style="margin-top:1em">The Compass maps both axes around you and plans what each cycle of work will take: which of our four instruments it draws on, who needs to be in the room, and how long the feedback takes to come back.</p>
     </section>
