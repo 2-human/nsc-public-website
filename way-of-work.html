@@ -40,18 +40,30 @@
         .wrapper { max-width: 1020px; margin: 0 auto; padding: 2.5rem 1.5rem; }
 
         /* ───── Editorial intro / outcome sections ───── */
+        /* Was max-width 780px with auto margins, which inset the block 26px
+           inside the wrapper and off the left edge everything else sits on.
+           Now flush left, matching the hero pattern on Quick Fix: star and
+           uptitle, then the headline, all on one left edge. */
         .intro, .outcome {
-            max-width: 780px;
-            margin: 0 auto;
+            margin: 0;
             padding: clamp(56px, 7vw, 96px) 0;
         }
         .intro__eyebrow, .outcome__eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 14px;
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.18em;
             color: rgba(0,0,0,0.55);
             font-weight: 500;
-            margin-bottom: 24px;
+            margin-bottom: 32px;
+        }
+        .intro__eyebrow .star, .outcome__eyebrow .star {
+            width: 14px; height: 14px; display: inline-block; color: var(--ink);
+        }
+        .intro__eyebrow .star svg, .outcome__eyebrow .star svg {
+            width: 100%; height: 100%; display: block;
         }
         .intro__title, .outcome__title {
             font-family: 'DM Serif Display', Georgia, serif;
@@ -277,7 +289,10 @@
 <main class="wrapper" id="main">
 
     <section class="intro">
-        <div class="intro__eyebrow">The Way of Work</div>
+        <div class="intro__eyebrow">
+            <span class="star"><svg><use href="#star"/></svg></span>
+            <span>The Way of Work</span>
+        </div>
         <h1 class="intro__title">Four tracks, running together.</h1>
         <p class="intro__body">You already have a brand, a message, and ways of reaching the people who matter to you. The Way of Work is how we build on it. We start from what you know and what you're assuming about the value you create, build an interface that carries that value out to your audience, and read how they respond. Their feedback becomes new knowledge and sharper assumptions, and every cycle folds what works into the way your organization actually operates.</p>
     </section>

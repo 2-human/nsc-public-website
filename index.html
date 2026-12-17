@@ -124,15 +124,19 @@
       opacity: 0.3;
     }
 
+    /* "What I can help you with" is the longest heading that has to hold one
+       line. It renders about 10.74x its font size wide and needs ~21.4ch, so the
+       cap came down from 88px and the measure went up from 18ch. Every h2 scales
+       with it, which is why the others are smaller than they were. */
     h2 {
       font-family: 'DM Serif Display', Georgia, serif;
-      font-size: clamp(40px, 6vw, 88px);
+      font-size: clamp(30px, 5.2vw, 80px);
       font-weight: 400;
       letter-spacing: -0.015em;
       line-height: 1.02;
       margin-bottom: 36px;
       color: var(--ink);
-      max-width: 18ch;
+      max-width: 23ch;
     }
 
     /* ---------- Prose ---------- */
@@ -776,7 +780,7 @@
 
     // logo: each partner's own mark, taken from their site or LinkedIn page.
     // url: their website. Oblac's oblac.studio does not resolve, so their card
-    // points at LinkedIn, their only live presence. Tzobe has neither yet.
+    // points at LinkedIn, their only live presence.
     const PARTNERS = [
       { name: 'Umbrella Marketing Agency', logo: 'umbrella', url: 'https://umbrellamarketing.agency/',
         services: 'Content development, social media management, event management, video production' },
@@ -784,8 +788,6 @@
         services: 'Paid media, analytics and reporting' },
       { name: 'The Glinda Group', logo: 'glinda', url: 'https://glindagroup.com/',
         services: 'Leadership coaching, change management' },
-      { name: 'Tzobe',
-        services: 'Brand development & positioning' },
       { name: 'Oblac Studio', logo: 'oblac', url: 'https://www.linkedin.com/company/0blac/',
         services: 'Complex software development' },
       { name: 'Cogent Deciphering', logo: 'cogent', url: 'https://cogentdeciphering.com/',

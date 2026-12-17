@@ -44,18 +44,30 @@
         }
 
         /* ───── Editorial intro / outcome sections ───── */
+        /* Was max-width 780px with auto margins, which inset the block 26px
+           inside the wrapper and off the left edge everything else sits on.
+           Now flush left, matching the hero pattern on Quick Fix: star and
+           uptitle, then the headline, all on one left edge. */
         .intro, .outcome {
-            max-width: 780px;
-            margin: 0 auto;
+            margin: 0;
             padding: clamp(56px, 7vw, 96px) 0;
         }
         .intro__eyebrow, .outcome__eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 14px;
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.18em;
             color: rgba(0,0,0,0.55);
             font-weight: 500;
-            margin-bottom: 24px;
+            margin-bottom: 32px;
+        }
+        .intro__eyebrow .star, .outcome__eyebrow .star {
+            width: 14px; height: 14px; display: inline-block; color: var(--ink);
+        }
+        .intro__eyebrow .star svg, .outcome__eyebrow .star svg {
+            width: 100%; height: 100%; display: block;
         }
         .intro__title, .outcome__title {
             font-family: 'DM Serif Display', Georgia, serif;
@@ -336,7 +348,10 @@
 <main class="wrapper" id="main">
 
     <section class="intro">
-        <div class="intro__eyebrow">The Compass</div>
+        <div class="intro__eyebrow">
+            <span class="star"><svg><use href="#star"/></svg></span>
+            <span>The Compass</span>
+        </div>
         <h1 class="intro__title"><span class="ln">Build value streams</span> <span class="ln">pulled by your vision</span></h1>
         <p class="intro__body">Every organization sits in the middle of a chain. Value comes in from its providers on one side (suppliers, partners, banks, even the state) and goes out to its receivers on the other: the customers it serves today and the market it wants to reach. That is the horizontal axis, the value stream. The vertical axis is purpose: the team below works through the organization to realize the vision above: the world it is striving to create and live in. Put any organization at the center and the same Compass holds. To your customers you are a provider, and your suppliers have providers of their own.</p>
         <p class="intro__body" style="margin-top:1em">The Compass maps both axes around you and plans what each cycle of work will take: which of our four instruments it draws on, who needs to be in the room, and how long the feedback takes to come back.</p>
@@ -419,7 +434,7 @@
 
     <section class="outcome">
         <div class="outcome__eyebrow">What it builds</div>
-        <h2 class="outcome__title">One stream, one direction.</h2>
+        <h2 class="outcome__title">Four conversations that build on each other.</h2>
         <p class="outcome__body">When value moves cleanly from your providers through your organization to your receivers, and your team can see how its daily work builds the world the vision describes, the conversations stop competing for attention and start building on each other. Your market hears a voice your customers already recognize, your team carries the same story into the room as your leadership does, and your providers understand what you stand for before they ever sign anything. That's the position the Compass is built to help you reach.</p>
     </section>
 
