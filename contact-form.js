@@ -5,6 +5,7 @@
 //   - field-agnostic-capture      every named control is captured; markup owns the field set
 //   - honeypot-anti-spam          decoy field checked first, bots shown success, nothing written
 //   - firebase-rtdb-write-adapter push() to the configured path, mailto fallback on failure
+// Once saved, the message is also sent to HubSpot (sendToHubSpot below).
 //
 // The form's markup and styling belong to the page. This file only wires submit
 // to a backend.
@@ -87,6 +88,33 @@ function mailtoFallback(record) {
   window.location.href = url;
 }
 
+const cookie = (name) => (document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)")) || [])[1] || "";
+
+// The contact in HubSpot. The message is already saved, so a failure here is only logged.
+// The two identifiers go along only if the visitor allowed that kind of cookie (consent.js).
+// HubSpot reads an ad click out of the page address, so the address is sent without its query.
+function sendToHubSpot(record) {
+  const hs = CONFIG && CONFIG.HUBSPOT;
+  if (!hs) return;
+  const [, stats, ads] = cookie("nsc_consent").match(/^s([01])a([01])/) || [];
+  const values = { email: record.email, message: record.message };
+  const context = { pageUri: location.origin + location.pathname, pageName: document.title };
+  if (stats === "1") {
+    values.analytics_id = cookie("_ga").split(".").slice(-2).join(".");
+    const visitor = cookie("hubspotutk");
+    if (visitor) context.hutk = visitor;
+  }
+  if (ads === "1") {
+    const click = new URLSearchParams(location.search).get("gclid") || cookie("_gcl_aw").split(".").slice(2).join(".");
+    if (click) context.pageUri += "?gclid=" + encodeURIComponent(click);
+  }
+  const fields = Object.entries(values).filter(([, v]) => v).map(([name, value]) => ({ objectTypeId: "0-1", name, value }));
+  fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${hs.PORTAL_ID}/${hs.FORM_ID}`, {
+    method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields, context })
+  }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); })
+    .catch(err => console.error("[contact-form] saved, but HubSpot did not accept it:", err));
+}
+
 forms.forEach(form => {
   const statusEl = form.querySelector("[data-form-status]");
   const button   = form.querySelector('button[type="submit"]');
@@ -140,6 +168,7 @@ forms.forEach(form => {
     try {
       if (!db) throw new Error("Firebase not configured");
       await push(ref(db, CONFIG.RTDB_WRITE_PATH || "leads"), record);
+      sendToHubSpot(record);
       setStatus(msg("success"), "ok");
       form.reset();
       form.dispatchEvent(new CustomEvent("contact-form-submitted", {

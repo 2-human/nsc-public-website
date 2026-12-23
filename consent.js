@@ -41,7 +41,7 @@
     window.gtag('consent', 'update', { analytics_storage: s, ad_storage: a, ad_user_data: a, ad_personalization: a });
     close();
     // Also on a first "no": earlier visits, before the banner existed, may have left cookies.
-    if (!c.stats) clear(/^(__hs|hubspotutk$|_ga)/);
+    if (!c.stats) clear(/^(__hs|hubspotutk$|_ga|nsc_lead$)/);
     if (!c.ads) clear(/^_gcl_/);
     if ((before.stats && !c.stats) || (before.ads && !c.ads)) {
       // A script that already runs cannot be unloaded, so start clean.

@@ -81,9 +81,18 @@
   }
   window.nscTrack = track;
 
-  // Leads: a message was saved (contact-form.js announces it only after the write succeeds) ...
+  // Somebody becomes a lead once. The cookie that remembers it is a statistics cookie, so it is
+  // set only with that permission, and consent.js deletes it when the permission is withdrawn.
+  function lead(el, how) {
+    if (/(^|; )nsc_lead=1/.test(document.cookie)) return;
+    send('generate_lead', Object.assign(where(el), { lead_method: how }));
+    if (!/(^|; )nsc_consent=s1/.test(document.cookie)) return;
+    document.cookie = 'nsc_lead=1; path=/; max-age=15552000; SameSite=Lax' +
+      (/(^|\.)nsc\.agency$/.test(location.hostname) ? '; domain=.nsc.agency' : '') + (location.protocol === 'https:' ? '; Secure' : '');
+  }
+  // A message was saved (contact-form.js announces it only after the write succeeds) ...
   document.addEventListener('contact-form-submitted', function (e) {
-    send('generate_lead', Object.assign(where(e.target.closest ? e.target : document.body), { lead_method: 'contact_form' }));
+    lead(e.target.closest ? e.target : document.body, 'contact_form');
   });
   // ... or HubSpot confirmed a booking. Its message also carries the visitor's details: they are not read.
   var booked = false;
@@ -91,7 +100,9 @@
     if (booked || !/^https:\/\/meetings[\w-]*\.hubspot\.com$/.test(e.origin)) return;
     if (!e.data || e.data.meetingBookSucceeded !== true) return;
     booked = true;
-    send('generate_lead', Object.assign(where(document.querySelector('.meetings-iframe-container') || document.body), { lead_method: 'call_booking' }));
+    var calendar = document.querySelector('.meetings-iframe-container') || document.body;
+    lead(calendar, 'call_booking');
+    send('schedule_call', where(calendar));
   });
 
   // Main buttons are recognized by where they lead, so every new one is counted without a label.
