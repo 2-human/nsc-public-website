@@ -13,6 +13,7 @@
     })();
   </script>
   <script defer src="./consent.js"></script>
+  <script defer src="./events.js"></script>
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPSKD927"></script>
   <script>
@@ -621,7 +622,7 @@
           <span class="tagline">Communications</span>
         </span>
       </a>
-      <nav class="site-nav-links" aria-label="Main">
+      <nav class="site-nav-links" aria-label="Main" data-track-component="menu:main">
         <a href="./" class="site-nav-link">Home</a>
         <a href="./quick-start.html" class="site-nav-link" aria-current="page">Quick Fix</a>
         <a href="./way-of-work.html" class="site-nav-link">The Way of Work</a>
@@ -855,7 +856,7 @@
     <div class="ornament" aria-hidden="true"><svg><use href="#star-solid"/></svg></div>
 
     <!-- CTA -->
-    <section class="section" id="start">
+    <section class="section" id="start" data-track-section="connect">
       <div class="wrap">
         <div class="cta">
           <div class="cta__head">
@@ -864,7 +865,7 @@
             <p class="cta__sub">I'll tell you what your Quick Fix could look like, and what it would cost to find out whether the longer engagement is worth it for both of us.</p>
           </div>
           <div class="cta__form">
-            <form id="contact-form" onsubmit="event.preventDefault();">
+            <form id="contact-form" data-track-component="form:contact" onsubmit="event.preventDefault();">
               <label class="cta__label" for="gf-email">Email</label>
               <input id="gf-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
               <label class="cta__label" for="gf-message">Message</label>

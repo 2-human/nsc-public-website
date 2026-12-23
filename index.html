@@ -13,6 +13,7 @@
     })();
   </script>
   <script defer src="./consent.js"></script>
+  <script defer src="./events.js"></script>
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPSKD927"></script>
   <script>
@@ -606,7 +607,7 @@
           <span class="tagline">Communications</span>
         </span>
       </a>
-      <nav class="site-nav-links" aria-label="Main">
+      <nav class="site-nav-links" aria-label="Main" data-track-component="menu:main">
         <a href="./" class="site-nav-link" aria-current="page">Home</a>
         <a href="./quick-start.html" class="site-nav-link">Quick Fix</a>
         <a href="./way-of-work.html" class="site-nav-link">The Way of Work</a>
@@ -631,7 +632,7 @@
     <section id="capabilities">
       <div class="section-label">01</div>
       <h2>What I can help you with</h2>
-      <div class="capabilities" id="capabilities-list"></div>
+      <div class="capabilities" id="capabilities-list" data-track-component="accordion:capabilities"></div>
     </section>
 
     <!-- 02 Experience -->
@@ -686,7 +687,7 @@
       <div class="section-label">05</div>
       <h2>What people I&rsquo;ve worked with say</h2>
 
-      <div class="tm">
+      <div class="tm" data-track-component="carousel:client_quotes" data-track-action="custom">
         <div class="tm-viewport">
           <div class="tm-track" id="tm-track" aria-live="polite"></div>
         </div>
@@ -715,7 +716,7 @@
       <h2>What&rsquo;s on your mind?</h2>
       <p class="connect-intro">Tell me what you are working toward, and what is getting in the way of it right now.</p>
 
-      <form class="form" id="contact-form" onsubmit="event.preventDefault();">
+      <form class="form" id="contact-form" data-track-component="form:contact" onsubmit="event.preventDefault();">
         <label class="form-label" for="cf-email">Email</label>
         <input class="form-input" id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
         <label class="form-label" for="cf-message">Message</label>
@@ -852,7 +853,8 @@
       el.className = 'capability';
       el.dataset.open = 'false';
       el.innerHTML = `
-        <button type="button" class="capability-trigger"
+        <button type="button" class="capability-trigger" data-track-action="toggle"
+                data-track-element="panel:${cap.name}" data-track-position="${i + 1}"
                 aria-expanded="false" aria-controls="cap-panel-${i}" id="cap-trigger-${i}">
           <span class="capability-num" aria-hidden="true"></span>
           <span class="capability-name">${cap.name}</span>
@@ -934,7 +936,7 @@
       dot.className = 'tm-dot';
       dot.type = 'button';
       dot.setAttribute('aria-label', `Recommendation ${i + 1}: ${t.name}`);
-      dot.addEventListener('click', () => go(i));
+      dot.addEventListener('click', () => slide(i));
       dots.appendChild(dot);
     });
 
@@ -950,6 +952,12 @@
       });
       count.textContent = `${idx + 1} / ${TESTIMONIALS.length}`;
       sizeViewport();
+    }
+
+    // A visitor moved the slider: announce the slide they arrived at (events.js).
+    function slide(n) {
+      go(n);
+      if (window.nscTrack) nscTrack('change', track, { element_type: 'slide', element_name: `quote_${idx + 1}`, element_position: idx + 1 });
     }
 
     const viewport = document.querySelector('.tm-viewport');
@@ -968,12 +976,12 @@
     window.addEventListener('load', sizeViewport);
     track.querySelectorAll('img').forEach(i => i.addEventListener('load', sizeViewport));
 
-    document.getElementById('tm-prev').addEventListener('click', () => go(idx - 1));
-    document.getElementById('tm-next').addEventListener('click', () => go(idx + 1));
+    document.getElementById('tm-prev').addEventListener('click', () => slide(idx - 1));
+    document.getElementById('tm-next').addEventListener('click', () => slide(idx + 1));
 
     document.getElementById('testimonials').addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft')  { go(idx - 1); }
-      if (e.key === 'ArrowRight') { go(idx + 1); }
+      if (e.key === 'ArrowLeft')  { slide(idx - 1); }
+      if (e.key === 'ArrowRight') { slide(idx + 1); }
     });
 
     go(0);

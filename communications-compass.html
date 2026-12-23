@@ -13,6 +13,7 @@
       })();
     </script>
     <script defer src="./consent.js"></script>
+    <script defer src="./events.js"></script>
     <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPSKD927"></script>
     <script>
@@ -513,7 +514,7 @@
           <span class="tagline">Communications</span>
         </span>
       </a>
-      <nav class="site-nav-links" aria-label="Main">
+      <nav class="site-nav-links" aria-label="Main" data-track-component="menu:main">
         <a href="./" class="site-nav-link">Home</a>
         <a href="./quick-start.html" class="site-nav-link">Quick Fix</a>
         <a href="./way-of-work.html" class="site-nav-link">The Way of Work</a>
@@ -540,7 +541,7 @@
         </div>
     </section>
 
-    <div class="compass-stage">
+    <div class="compass-stage" data-track-section="diagram" data-track-component="diagram:compass">
         <svg id="compass" viewBox="-30 -30 660 660" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <radialGradient id="cg" cx="50%" cy="50%" r="50%">
@@ -621,7 +622,7 @@
         <p class="outcome__body">When value moves cleanly from your providers through your organization to your receivers, and your team can see how its daily work builds the world the vision describes, the conversations stop competing for attention and start building on each other. Your market hears a voice your customers already recognize, your team carries the same story into the room as your leadership does, and your providers understand what you stand for before they ever sign anything. That's the position the Compass is built to help you reach.</p>
     </section>
 
-    <section class="cta-section" id="start">
+    <section class="cta-section" id="start" data-track-section="connect">
         <div class="cta">
             <div class="cta__head">
                 <div class="cta__eyebrow">Let's start</div>
@@ -629,7 +630,7 @@
                 <p class="cta__sub">Most engagements start with a Quick Fix: about four weeks on the problem hurting you most. Tell me what you're seeing and I'll tell you which of the four conversations it touches.</p>
             </div>
             <div class="cta__form">
-                <form id="contact-form" onsubmit="event.preventDefault();">
+                <form id="contact-form" data-track-component="form:contact" onsubmit="event.preventDefault();">
                     <label class="cta__label" for="gf-email">Email</label>
                     <input id="gf-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
                     <label class="cta__label" for="gf-message">Message</label>
@@ -760,6 +761,7 @@ let currentId = null;
 document.querySelectorAll('.arm').forEach(el => {
     el.addEventListener('click', function () {
         const id = this.dataset.id;
+        if (window.nscTrack) nscTrack(currentId === id ? 'close' : 'open', this, { element_type: 'node', element_name: id });
         if (currentId === id) {
             currentId = null;
             document.querySelectorAll('.arm').forEach(a => a.classList.remove('selected', 'dimmed'));

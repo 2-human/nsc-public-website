@@ -13,6 +13,7 @@
       })();
     </script>
     <script defer src="./consent.js"></script>
+    <script defer src="./events.js"></script>
     <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPSKD927"></script>
     <script>
@@ -454,7 +455,7 @@
           <span class="tagline">Communications</span>
         </span>
       </a>
-      <nav class="site-nav-links" aria-label="Main">
+      <nav class="site-nav-links" aria-label="Main" data-track-component="menu:main">
         <a href="./" class="site-nav-link">Home</a>
         <a href="./quick-start.html" class="site-nav-link">Quick Fix</a>
         <a href="./way-of-work.html" class="site-nav-link" aria-current="page">The Way of Work</a>
@@ -480,7 +481,7 @@
         </div>
     </section>
 
-    <div class="diagram-stage">
+    <div class="diagram-stage" data-track-section="diagram" data-track-component="diagram:way_of_work">
         <!--
         GEOMETRY
         ═══════════════════════════════════════════════════════════════
@@ -839,7 +840,7 @@
         <p class="outcome__body">The goal isn't a finished product. It's an organization that gets better at creating value with every cycle, one that reads its audience honestly, folds what works into how it actually operates, and starts each new cycle from real knowledge rather than old assumptions.</p>
     </section>
 
-    <section class="cta-section" id="start">
+    <section class="cta-section" id="start" data-track-section="connect">
         <div class="cta">
             <div class="cta__head">
                 <div class="cta__eyebrow">Let's start</div>
@@ -847,7 +848,7 @@
                 <p class="cta__sub">Most engagements start with a Quick Fix: about four weeks on the problem hurting you most. Tell me what you're seeing and I'll tell you which of the four tracks it sits in.</p>
             </div>
             <div class="cta__form">
-                <form id="contact-form" onsubmit="event.preventDefault();">
+                <form id="contact-form" data-track-component="form:contact" onsubmit="event.preventDefault();">
                     <label class="cta__label" for="gf-email">Email</label>
                     <input id="gf-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
                     <label class="cta__label" for="gf-message">Message</label>
@@ -970,6 +971,7 @@ let currentElement = null;
 function selectTrack(id) {
     currentElement = null;
     clearElementFocus();
+    if (window.nscTrack) nscTrack(currentId === id ? 'close' : 'open', document.getElementById('diagram'), { element_type: 'node', element_name: 'track_' + id });
     if (currentId === id) {
         currentId = null;
         document.querySelectorAll('.track-group').forEach(g => g.classList.remove('dimmed'));
@@ -1011,6 +1013,7 @@ function highlightElement(id) {
 function selectElement(id) {
     currentId = null;
     document.querySelectorAll('.track-group').forEach(g => g.classList.remove('dimmed'));
+    if (window.nscTrack) nscTrack(currentElement === id ? 'close' : 'open', document.getElementById('diagram'), { element_type: 'node', element_name: id });
     if (currentElement === id) {
         currentElement = null;
         clearElementFocus();
