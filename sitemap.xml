@@ -25,4 +25,19 @@
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://nsc.agency/privacy-policy.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://nsc.agency/cookie-policy.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://nsc.agency/terms-of-use.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.2</priority>
+  </url>
 </urlset>
