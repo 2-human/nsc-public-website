@@ -60,13 +60,13 @@
     .list b { font-weight: 500; color: var(--ink); }
     .aside { font-size: 15px; color: rgba(0,0,0,0.75); }
     .aside a { color: var(--ink); text-underline-offset: 3px; }
-    .scheduler { background: #fff; border: 1px solid var(--rule); min-height: 660px; padding: 8px; }
-    .scheduler iframe { display: block; width: 100%; min-width: 0 !important; min-height: 640px; border: 0; }
+    .scheduler { min-height: 660px; }
+    .scheduler iframe { display: block; width: 100%; min-width: 0 !important; min-height: 640px; border: 0; mix-blend-mode: multiply; }   /* HubSpot's white becomes the page's paper color */
     .scheduler noscript { display: block; padding: 32px; }
     @media (max-width: 860px) {
       .page { padding: 40px 20px 72px; }
       .book { grid-template-columns: 1fr; gap: 32px; }
-      .scheduler { margin: 0 -8px; padding: 0; }
+      .scheduler { margin: 0 -8px; }
     }
 
     footer {
