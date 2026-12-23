@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a call · North Star Communications</title>
+  <meta name="description" content="Pick a time for a call with Miloš Milosavljević of North Star Communications. Talk through what you want to fix or build, and leave with a clear first step." />
+  <link rel="canonical" href="https://nsc.agency/book-a-call" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#F4F1EA" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="North Star Communications" />
+  <meta property="og:title" content="Book a call" />
+  <meta property="og:description" content="Pick a time for a call with Miloš Milosavljević of North Star Communications. Talk through what you want to fix or build, and leave with a clear first step." />
+  <meta property="og:url" content="https://nsc.agency/book-a-call" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://nsc.agency/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,400;0,500;0,800;1,200;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --paper: #F4F1EA;
+      --ink: #0B0B0C;
+      --rule: rgba(0,0,0,0.12);
+      --mute: rgba(0,0,0,0.55);
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--paper); color: var(--ink);
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+
+    /* Grain overlay */
+    .grain {
+      position: fixed; inset: 0; pointer-events: none; z-index: 50;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat; background-size: 128px;
+      mix-blend-mode: multiply;
+    }
+
+    .page { max-width: 1084px; margin: 0 auto; padding: 72px 32px 96px; }
+    .book { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+    h1 {
+      font-family: 'DM Serif Display', Georgia, serif; font-weight: 400;
+      font-size: clamp(48px, 7vw, 88px); letter-spacing: -0.02em; line-height: 1.02; margin-bottom: 28px;
+    }
+    .lead { font-size: clamp(17px, 1.3vw, 20px); font-weight: 200; line-height: 1.5; margin-bottom: 32px; }
+    h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 12px; }
+    .list { list-style: none; margin-bottom: 32px; border-top: 1px solid var(--rule); }
+    .list li { padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1.55; color: rgba(0,0,0,0.75); }
+    .list b { font-weight: 500; color: var(--ink); }
+    .aside { font-size: 15px; color: rgba(0,0,0,0.75); }
+    .aside a { color: var(--ink); text-underline-offset: 3px; }
+    .scheduler { background: #fff; border: 1px solid var(--rule); min-height: 660px; padding: 8px; }
+    .scheduler iframe { display: block; width: 100%; min-width: 0 !important; min-height: 640px; border: 0; }
+    .scheduler noscript { display: block; padding: 32px; }
+    @media (max-width: 860px) {
+      .page { padding: 40px 20px 72px; }
+      .book { grid-template-columns: 1fr; gap: 32px; }
+      .scheduler { margin: 0 -8px; padding: 0; }
+    }
+
+    footer {
+      padding: 56px 0 0; margin-top: 40px;
+      border-top: 1px solid var(--rule); text-align: center;
+    }
+    .attribution { font-size: 13px; color: var(--mute); }
+    .attribution a {
+      color: var(--mute); text-decoration: none;
+      border-bottom: 1px solid rgba(0,0,0,0.2);
+    }
+    .attribution a:hover { color: var(--ink); border-bottom-color: var(--mute); }
+
+    /* ---------- Site chrome (canonical: identical on every page) ----------
+       Do not edit per page. Source of record: content/web/CHROME.md          */
+    html { scroll-padding-top: 80px; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 200;
+      background: var(--ink); color: var(--paper);
+      padding: 10px 16px; border-radius: 0 0 6px 0;
+      font-size: 14px; font-weight: 500; text-decoration: none;
+    }
+    .skip-link:focus { left: 0; }
+
+    .site-nav {
+      display: block;
+      line-height: 1.6;                 /* self-contained: never inherit page body */
+      position: sticky; top: 0; z-index: 100;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      padding: 20px 32px;
+    }
+    .site-nav-inner {
+      max-width: 1020px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .site-nav-brand {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 15px; color: var(--ink); text-decoration: none;
+    }
+    .site-nav-brand .star { width: 20px; height: 20px; color: var(--ink); }
+    .site-nav-brand .star svg { width: 100%; height: 100%; display: block; }
+    .site-nav-brand .wordmark {
+      display: flex; align-items: baseline; gap: 6px; letter-spacing: 0.03em;
+    }
+    .site-nav-brand .brand-text { font-weight: 500; text-transform: uppercase; }
+    .site-nav-brand .slash { font-weight: 300; color: var(--mute); }
+    .site-nav-brand .tagline {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-style: normal; font-weight: 400; font-size: 17px;
+    }
+    .site-nav-links { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; margin-left: auto; }
+    .site-nav-cta {
+      padding: 9px 16px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink);
+      font-size: 12px; line-height: 1.5; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em;
+      text-decoration: none; white-space: nowrap; transition: background 0.25s ease, color 0.25s ease;
+    }
+    .site-nav-cta:hover, .site-nav-cta[aria-current="page"] { background: transparent; color: var(--ink); }
+    .site-nav-cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .site-nav-link {
+      font-size: 13px; color: rgba(0,0,0,0.78); text-decoration: none;
+      padding-bottom: 5px; border-bottom: 2px solid transparent;
+      text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600;
+    }
+    .site-nav-link:hover { color: var(--ink); }
+    .site-nav-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .site-nav-link[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 700; }
+    .site-nav-region {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
+      color: var(--mute); font-weight: 500;
+    }
+    /* under the width that holds everything on one line, the button stays beside the name and the links drop below */
+    @media (min-width: 981px) { .site-nav-links { padding-top: 7px; } }   /* evens out the room kept for the underline */
+    @media (max-width: 980px) {
+      .site-nav-links { order: 3; width: 100%; margin-left: 0; }
+    }
+    @media (max-width: 620px) {
+      .site-nav { padding: 12px 20px; }
+      .site-nav-inner { gap: 10px; }
+      .site-nav-brand { font-size: 12px; gap: 8px; }
+      .site-nav-brand .star { width: 17px; height: 17px; }
+      .site-nav-brand .wordmark { gap: 5px; letter-spacing: 0; }
+      .site-nav-brand .tagline { font-size: 15px; }
+      .site-nav-links { gap: 8px; justify-content: space-between; flex-wrap: nowrap; }
+      .site-nav-link { font-size: 11px; letter-spacing: 0.03em; white-space: nowrap; }
+      .site-nav-cta { padding: 6px 10px; font-size: 10.5px; letter-spacing: 0.08em; }
+    }
+    @media (max-width: 380px) {
+      .site-nav-brand { font-size: 11px; gap: 6px; }
+      .site-nav-brand .tagline { font-size: 13.5px; }
+      .site-nav-link { font-size: 10.5px; letter-spacing: 0; }
+    }</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <symbol id="star" viewBox="0 0 41 41">
+        <path d="M20.4927 41L17.9311 33.3152C17.1376 30.9282 15.7982 28.7591 14.0195 26.9804C12.2408 25.2017 10.0718 23.8624 7.68476 23.0689L0 20.4927L7.68476 17.9311C10.0718 17.1376 12.2408 15.7982 14.0195 14.0195C15.7982 12.2408 17.1376 10.0718 17.9311 7.68475L20.4927 0L23.0543 7.6994C23.8585 10.0723 25.2025 12.2262 26.9805 13.9915C28.7585 15.7568 30.922 17.0854 33.3006 17.8725L41 20.4341L33.3006 23.0103C30.9136 23.8039 28.7445 25.1432 26.9658 26.9219C25.1871 28.7006 23.8478 30.8697 23.0543 33.2567L20.4927 41ZM9.28026 20.5073C11.8426 21.4693 14.1692 22.9691 16.1032 24.9057C18.0373 26.8423 19.5341 29.1707 20.4927 31.7344C21.4521 29.1688 22.9508 26.839 24.8876 24.9022C26.8244 22.9654 29.1542 21.4667 31.7197 20.5073C29.1561 19.5487 26.8277 18.0519 24.891 16.1179C22.9544 14.1838 21.4547 11.8573 20.4927 9.2949C19.5452 11.8682 18.0527 14.2064 16.1174 16.1492C14.1822 18.0921 11.8499 19.5937 9.28026 20.5512V20.5073Z" fill="currentColor"/>
+      </symbol>
+  </defs></svg>
+  <div class="grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" role="banner">
+    <div class="site-nav-inner">
+      <a href="./" class="site-nav-brand" aria-label="North Star Communications, home">
+        <span class="star"><svg><use href="#star"/></svg></span>
+        <span class="wordmark">
+          <span class="brand-text">North&nbsp;Star</span>
+          <span class="slash">/</span>
+          <span class="tagline">Communications</span>
+        </span>
+      </a>
+      <nav class="site-nav-links" aria-label="Main">
+        <a href="./" class="site-nav-link">Home</a>
+        <a href="./quick-start.html" class="site-nav-link">Quick Fix</a>
+        <a href="./way-of-work.html" class="site-nav-link">The Way of Work</a>
+        <a href="./communications-compass.html" class="site-nav-link">The Compass</a>
+      </nav>
+      <a href="./book-a-call.html" class="site-nav-cta" aria-current="page">Book a Call</a>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    <div class="book">
+      <div>
+        <h1>book a call.</h1>
+        <p class="lead">Pick a time that suits you. We talk about what you want to fix or build, and you leave with a clear first step, whether or not we take it together.</p>
+        <h2>Good to have in mind</h2>
+        <ul class="list">
+          <li><b>What should change.</b> The one thing you would want to be different three months from now.</li>
+          <li><b>What you use today.</b> Your website, your CRM and the spreadsheets in between. A rough list is enough.</li>
+          <li><b>Who it is for.</b> The people on your team who would use it every day.</li>
+        </ul>
+        <p class="aside">You receive a calendar invitation as soon as you choose a time. No time that works, or would you rather write? <a href="./#connect">Send me a message</a>.</p>
+      </div>
+      <div class="scheduler">
+        <!-- The HubSpot scheduling page of portal 19497614. Change the address here only. -->
+        <div class="meetings-iframe-container" data-src="https://meetings.hubspot.com/mmilosavljevic?embed=true"></div>
+        <noscript>The calendar needs JavaScript. You can <a href="https://meetings.hubspot.com/mmilosavljevic">open it on its own page</a> instead.</noscript>
+      </div>
+    </div>
+
+    <footer>
+      <p class="attribution">
+        <strong>North Star Communications</strong>
+        &nbsp;&middot;&nbsp;
+        <a href="./quick-start.html">Quick Fix &rarr;</a>
+        &nbsp;&middot;&nbsp;
+        <a href="./way-of-work.html">The Way of Work &rarr;</a>
+        &nbsp;&middot;&nbsp;
+        <a href="./communications-compass.html">The Compass &rarr;</a>
+      </p>
+    </footer>
+  </main>
+
+  <script src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
+</body>
+</html>
