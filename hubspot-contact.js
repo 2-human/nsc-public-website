@@ -6,6 +6,7 @@
 //
 // The identifiers go along only if the visitor allowed that kind of cookie (consent.js).
 // HubSpot reads an ad click out of the page address, so the address is sent without its query.
+// "Ad measurement allowed" is the proof of permission for Google Ads reports: HubSpot may learn of a click by other means.
 (function () {
   var FORM = 'https://api.hsforms.com/submissions/v3/integration/submit/19497614/6b343bc1-e765-471d-9e79-9af10e551e42';
   function cookie(name) { return (document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)')) || [])[1] || ''; }
@@ -28,7 +29,7 @@
     var context = { pageUri: location.origin + location.pathname, pageName: document.title };
     if (found.visitor) context.hutk = found.visitor;
     if (found.click) context.pageUri += '?gclid=' + encodeURIComponent(found.click);
-    var fields = Object.entries(Object.assign({}, values, { analytics_id: found.analytics }))
+    var fields = Object.entries(Object.assign({}, values, { analytics_id: found.analytics, ad_measurement_allowed: found.click && 'Yes' }))
       .filter(function (f) { return f[1]; })
       .map(function (f) { return { objectTypeId: '0-1', name: f[0], value: f[1] }; });
     fetch(FORM, {
