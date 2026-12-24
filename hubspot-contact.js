@@ -29,7 +29,7 @@
     var context = { pageUri: location.origin + location.pathname, pageName: document.title };
     if (found.visitor) context.hutk = found.visitor;
     if (found.click) context.pageUri += '?gclid=' + encodeURIComponent(found.click);
-    var fields = Object.entries(Object.assign({}, values, { analytics_id: found.analytics, ad_measurement_allowed: found.click && 'Yes' }))
+    var fields = Object.entries(Object.assign({}, values, { analytics_id: found.analytics, ad_measurement_allowed: found.click && 'Granted' }))
       .filter(function (f) { return f[1]; })
       .map(function (f) { return { objectTypeId: '0-1', name: f[0], value: f[1] }; });
     fetch(FORM, {
