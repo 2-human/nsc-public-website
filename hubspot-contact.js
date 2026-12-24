@@ -2,7 +2,10 @@
 //
 // A message: contact-form.js calls nscToHubSpot({ email, message }) after the message is saved.
 // A booking: HubSpot's calendar has already created the contact, but without the identifiers below,
-// so this file adds them. Without permission for either identifier there is nothing to add.
+// so this file adds them.
+//
+// Both also say which offer it was about, as events.js worked it out from the address. That needs no cookie. A page about
+// no particular offer sends none, so an earlier one stays. The values are the options of "Offer" in HubSpot: add a new one there first.
 //
 // The identifiers go along only if the visitor allowed that kind of cookie (consent.js).
 // HubSpot reads an ad click out of the page address, so the address is sent without its query.
@@ -23,13 +26,15 @@
     return found;
   }
 
+  function about() { return window.nscOffer !== 'general' && window.nscOffer; }
+
   // The message or booking is already safe, so a failure here is only logged.
   function send(values) {
     var found = identifiers();
     var context = { pageUri: location.origin + location.pathname, pageName: document.title };
     if (found.visitor) context.hutk = found.visitor;
     if (found.click) context.pageUri += '?gclid=' + encodeURIComponent(found.click);
-    var fields = Object.entries(Object.assign({}, values, { analytics_id: found.analytics, ad_measurement_allowed: found.click && 'Granted' }))
+    var fields = Object.entries(Object.assign({}, values, { offer: about(), analytics_id: found.analytics, ad_measurement_allowed: found.click && 'Granted' }))
       .filter(function (f) { return f[1]; })
       .map(function (f) { return { objectTypeId: '0-1', name: f[0], value: f[1] }; });
     fetch(FORM, {
@@ -45,8 +50,8 @@
     if (!e.data || e.data.meetingBookSucceeded !== true) return;
     booked = true;
     var found = identifiers(), email;
-    // HubSpot does not document this message. If its shape changes, the booking simply stays without the identifiers.
+    // HubSpot does not document this message. If its shape changes, the booking simply stays without these details.
     try { email = e.data.meetingsPayload.bookingResponse.postResponse.contact.email; } catch (_) { return; }
-    if (email && (found.analytics || found.click)) send({ email: email });
+    if (email && (found.analytics || found.click || about())) send({ email: email });
   });
 })();

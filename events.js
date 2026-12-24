@@ -36,6 +36,7 @@
     var asked = new URLSearchParams(location.search).get('offer');
     offer = PAGES.some(function (p) { return p[2] && p[2] === asked; }) ? asked : 'general';
   }
+  window.nscOffer = offer;   // hubspot-contact.js puts it on the contact
 
   function send(name, details) {
     var event = { event: name };
