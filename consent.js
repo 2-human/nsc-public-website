@@ -7,7 +7,8 @@
 // Tag Manager: the Google Ads tag reads the choice by itself. After a decline it sets no cookies
 // but still sends cookieless signals, which the privacy policy says. Google Analytics and
 // HubSpot must not run at all without permission: give those tags "additional consent"
-// (analytics_storage), firing "once per page", and two triggers: All Pages, and the custom
+// (analytics_storage), firing "once per event" (with "once per page" the attempt blocked before the answer
+// counts, and the tag does not run after it), and two triggers: All Pages, and the custom
 // event "nsc_consent", which fires when somebody allows cookies on the page they are on.
 (function () {
   var DAYS = 180, NAME = 'nsc_consent';
@@ -48,7 +49,8 @@
       location.reload();
       return;
     }
-    if (c.stats || c.ads) window.dataLayer.push({ event: 'nsc_consent' });
+    // Only on a new yes to statistics: the page view must not be counted twice.
+    if (c.stats && !before.stats) window.dataLayer.push({ event: 'nsc_consent' });
   }
 
   var CSS = ':host{all:initial}*{box-sizing:border-box;margin:0}' +
