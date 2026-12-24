@@ -26,6 +26,7 @@ Canonical sources for each page live in `content/`. Edit `content/` first, regen
 
 - **`consent.js`** — the cookie banner for nsc.agency and services.nsc.agency (which loads this same file). The rules for Tag Manager are at the top of the file.
 - **`events.js`** — announces the website events (leads and page events) to Tag Manager, for both sites. Names and values: [`content/web/TRACKING.md`](../../content/web/TRACKING.md).
+- **`hubspot-contact.js`** — sends messages to HubSpot, and adds the Analytics ID and ad click to a booking's contact if the visitor allowed them.
 
 ## Assets and crawl files
 

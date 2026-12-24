@@ -41,13 +41,6 @@ window.NSC_CONTACT_CONFIG = {
   // can carry different rules. push() semantics: one record per submission.
   RTDB_WRITE_PATH: "leads",
 
-  // ---- HubSpot ------------------------------------------------------------
-  // After the message is saved, it is also sent to the form "NSC website" in HubSpot, which
-  // creates the contact and sets it to Lead. These are identifiers, not secrets. The form must
-  // keep reCAPTCHA off, or HubSpot refuses messages from this site. HubSpot stops supporting
-  // this route in September 2027.
-  HUBSPOT: { PORTAL_ID: "19497614", FORM_ID: "6b343bc1-e765-471d-9e79-9af10e551e42" },
-
   // ---- Validation ---------------------------------------------------------
   // Capture is field-agnostic (every named control in the form is recorded);
   // this is only the subset that blocks submission when empty.
