@@ -1,4 +1,4 @@
-// Website events for nsc.agency and services.nsc.agency (both load this one file).
+// Website events for nsc.agency and solutions.nsc.agency (both load this one file).
 //
 // It only announces events to Tag Manager's data layer. Whether Google Analytics receives them
 // is decided by the cookie choice (consent.js) and by the tags in Tag Manager.
@@ -19,8 +19,8 @@
     [/^\/communications-compass(\.html)?$/, 'framework', 'compass'],
     [/^\/book-a-call(\.html)?$/, 'booking', ''],            // the link that led here says which offer
     [/^\/(privacy-policy|cookie-policy|terms-of-use)(\.html)?$/, 'legal', 'general'],
-    [/^\/hubspot(\/|\/index\.html)?$/, 'offer', 'general'],
-    [/^\/hubspot\/debt-defense(\/|$)/, 'proposal', 'hubspot_debt_defense']
+    [/^\/services\/hubspot(\/|$)/, 'offer', 'general'],
+    [/^\/debt-defense(\/|$)/, 'proposal', 'hubspot_debt_defense']
   ];
   var BOOKING = /\/book-a-call(\.html)?$/;
   // Every event carries all of these. Tag Manager remembers the last value of each one, so a detail
@@ -110,7 +110,7 @@
   function goal(url) {
     if (BOOKING.test(url.pathname)) return 'book_call';
     if (url.hash === '#start' || url.hash === '#connect') return 'send_message';
-    if (/^\/hubspot\/debt-defense\/?$/.test(url.pathname) && !url.hash) return 'open_proposal';
+    if (/^\/debt-defense\/?$/.test(url.pathname) && !url.hash) return 'open_proposal';
     return null;
   }
   document.addEventListener('click', function (e) {

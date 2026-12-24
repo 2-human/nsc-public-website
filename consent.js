@@ -1,4 +1,4 @@
-// Cookie choice for nsc.agency and services.nsc.agency (both load this one file).
+// Cookie choice for nsc.agency and solutions.nsc.agency (both load this one file).
 //
 // The inline block in each page's <head> denies everything before Google Tag Manager
 // loads, so if this file fails to load, no statistics or advertising cookies are set. This file shows the banner,

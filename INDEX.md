@@ -11,7 +11,8 @@ Canonical sources for each page live in `content/`. Edit `content/` first, regen
 - **`index.html`** — the home page, served at the root (`https://nsc.agency/`). Renders from [`content/web/pages/home/PAGE.md`](../../content/web/pages/home/PAGE.md).
 - **`home.html`** — a redirect stub to `/`, kept so the previous published URL does not 404. Not the home page any more; edit `index.html`.
 - **`quick-start.html`** — Quick Fix offer page. Renders from [`content/web/pages/quick-start/PAGE.md`](../../content/web/pages/quick-start/PAGE.md). The primary commercial entry point from the nav.
-- **`book-a-call.html`** — Booking page with the HubSpot scheduler embedded. Opened by the Book a Call button in the header, on services.nsc.agency and in the proposal hub. Address: https://nsc.agency/book-a-call.
+- **`book-a-call.html`** — Booking page with the HubSpot scheduler embedded. Opened by the Book a Call button in the header and in the solution hubs. Address: https://nsc.agency/book-a-call.
+- **`services/hubspot/index.html`** — What we do with HubSpot, and the solutions built on it. Address: https://nsc.agency/services/hubspot. The hubs themselves are on solutions.nsc.agency.
 - **`way-of-work.html`** — Way of Work framework, single merged page (intro → interactive diagram → outcome). Renders from [`content/frameworks/way-of-work/FRAMEWORK.md`](../../content/frameworks/way-of-work/FRAMEWORK.md). Merged 2026-05-19 from the prior doc-only + interactive split.
 - **`communications-compass.html`** — Compass framework, single merged page (intro → interactive diagram → outcome). Renders from [`content/frameworks/communications-compass/FRAMEWORK.md`](../../content/frameworks/communications-compass/FRAMEWORK.md). Merged 2026-05-19.
 
@@ -24,7 +25,7 @@ Canonical sources for each page live in `content/`. Edit `content/` first, regen
 
 ## Cookie consent
 
-- **`consent.js`** — the cookie banner for nsc.agency and services.nsc.agency (which loads this same file). The rules for Tag Manager are at the top of the file.
+- **`consent.js`** — the cookie banner for nsc.agency and solutions.nsc.agency (which loads this same file). The rules for Tag Manager are at the top of the file.
 - **`events.js`** — announces the website events (leads and page events) to Tag Manager, for both sites. Names and values: [`content/web/TRACKING.md`](../../content/web/TRACKING.md).
 - **`hubspot-contact.js`** — sends messages to HubSpot, and adds the Analytics ID and ad click to a booking's contact if the visitor allowed them.
 
